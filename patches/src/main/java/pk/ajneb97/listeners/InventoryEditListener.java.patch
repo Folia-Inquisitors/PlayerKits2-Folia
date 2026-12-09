@@ -15,19 +15,18 @@
  import pk.ajneb97.PlayerKits2;
  import pk.ajneb97.managers.edit.InventoryEditManager;
  import pk.ajneb97.model.inventory.InventoryPlayer;
-@@ -76,12 +76,9 @@ public class InventoryEditListener implements Listener {
+@@ -76,12 +76,12 @@ public class InventoryEditListener implements Listener {
          InventoryPlayer inventoryPlayer = invManager.getInventoryPlayer(player);
          if(inventoryPlayer != null) {
              event.setCancelled(true);
 -            new BukkitRunnable(){
--                @Override
--                public void run() {
--                    invManager.writeChat(inventoryPlayer, ChatColor.stripColor(event.getMessage()));
--                }
++            EntityScheduler.get(plugin, player).run(new Runnable() {
+                 @Override
+                 public void run() {
+                     invManager.writeChat(inventoryPlayer, ChatColor.stripColor(event.getMessage()));
+                 }
 -            }.runTaskLater(plugin,1L);
-+            EntityScheduler.get(plugin, player).run(
-+                    () -> invManager.writeChat(inventoryPlayer, ChatColor.stripColor(event.getMessage()))
-+            );
++            });
          }
      }
  }

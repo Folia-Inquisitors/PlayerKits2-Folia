@@ -1,39 +1,43 @@
 --- a/src/main/java/pk/ajneb97/tasks/PlayerDataSaveTask.java
 +++ b/src/main/java/pk/ajneb97/tasks/PlayerDataSaveTask.java
-@@ -1,6 +1,6 @@
+@@ -1,8 +1,10 @@
  package pk.ajneb97.tasks;
  
 -import org.bukkit.scheduler.BukkitRunnable;
 +import io.github.projectunified.minelib.scheduler.async.AsyncScheduler;
  import pk.ajneb97.PlayerKits2;
  
++import java.util.function.BooleanSupplier;
++
  public class PlayerDataSaveTask {
-@@ -16,20 +16,16 @@ public class PlayerDataSaveTask {
+ 
+ 	private PlayerKits2 plugin;
+@@ -15,21 +17,22 @@ public class PlayerDataSaveTask {
+ 	public void end() {
  		end = true;
  	}
- 	
--	public void start(int seconds) {
--		long ticks = seconds* 20L;
+-	
++
+ 	public void start(int seconds) {
+ 		long ticks = seconds* 20L;
 -		
 -		new BukkitRunnable() {
--			@Override
++
++		AsyncScheduler.get(plugin).runTimer(new BooleanSupplier() {
+ 			@Override
 -			public void run() {
--				if(end) {
++			public boolean getAsBoolean() {
+ 				if(end) {
 -					this.cancel();
--				}else {
--					execute();
--				}
-+	public void start(int minutes) {
-+		long ticks = minutes*60*20;
-+		AsyncScheduler.get(plugin).runTimer(() -> {
-+			if(end) {
-+				return false;
-+			}else {
-+				execute();
-+				return true;
++					return false;
+ 				}else {
+ 					execute();
++					return true;
+ 				}
  			}
 -			
 -		}.runTaskTimerAsynchronously(plugin, 0L, ticks);
++
 +		}, 0L, ticks);
  	}
  	

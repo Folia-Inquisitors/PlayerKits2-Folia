@@ -10,23 +10,20 @@
  import pk.ajneb97.PlayerKits2;
  import pk.ajneb97.configs.KitsConfigManager;
  import pk.ajneb97.configs.PlayersConfigManager;
-@@ -23,15 +23,12 @@ public class MigrationManager {
+@@ -23,7 +23,7 @@ public class MigrationManager {
      }
  
      public void migrate(CommandSender sender){
 -        new BukkitRunnable(){
--            @Override
--            public void run() {
--                migrateKits(sender);
--                migratePlayers(sender);
-+        AsyncScheduler.get(plugin).run(() -> {
-+            migrateKits(sender);
-+            migratePlayers(sender);
++        AsyncScheduler.get(plugin).run(new Runnable() {
+             @Override
+             public void run() {
+                 migrateKits(sender);
+@@ -31,7 +31,7 @@ public class MigrationManager {
  
--                sender.sendMessage(PlayerKits2.prefix+MessagesManager.getLegacyColoredMessage(" &aMigration completed."));
--            }
+                 sender.sendMessage(PlayerKits2.prefix+MessagesManager.getLegacyColoredMessage(" &aMigration completed."));
+             }
 -        }.runTaskAsynchronously(plugin);
-+            sender.sendMessage(PlayerKits2.prefix+MessagesManager.getLegacyColoredMessage(" &aMigration completed."));
 +        });
      }
  

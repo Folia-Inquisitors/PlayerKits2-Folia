@@ -15,23 +15,19 @@
  import pk.ajneb97.PlayerKits2;
  import pk.ajneb97.configs.MainConfigManager;
  import pk.ajneb97.managers.*;
-@@ -163,13 +163,12 @@ public class InventoryEditPositionManager {
+@@ -163,13 +163,13 @@ public class InventoryEditPositionManager {
      public void closeInventory(InventoryPlayer inventoryPlayer){
          boolean mustReturn = Boolean.parseBoolean(inventoryPlayer.getInventoryName().split(";")[2]);
          if(mustReturn){
 -            new BukkitRunnable(){
--                @Override
--                public void run() {
--                    inventoryPlayer.restoreSavedInventoryContents();
--                    inventoryEditManager.openInventory(inventoryPlayer);
--                }
++            EntityScheduler.get(plugin, inventoryPlayer.getPlayer()).run(new Runnable() {
+                 @Override
+                 public void run() {
+                     inventoryPlayer.restoreSavedInventoryContents();
+                     inventoryEditManager.openInventory(inventoryPlayer);
+                 }
 -            }.runTaskLater(plugin,1L);
-+            EntityScheduler.get(plugin, inventoryPlayer.getPlayer()).run(
-+                    () -> {
-+                        inventoryPlayer.restoreSavedInventoryContents();
-+                        inventoryEditManager.openInventory(inventoryPlayer);
-+                    }
-+            );
++            });
          }
      }
  }

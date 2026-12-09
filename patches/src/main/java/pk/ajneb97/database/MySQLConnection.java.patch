@@ -22,41 +22,25 @@
      private boolean shuttingDown;
  
      public MySQLConnection(PlayerKits2 plugin){
-@@ -74,22 +75,19 @@ public class MySQLConnection {
+@@ -74,7 +75,7 @@ public class MySQLConnection {
          if(shuttingDown || (writeTask != null && !writeTask.isCancelled())){
              return;
          }
 -        writeTask = new BukkitRunnable(){
--            @Override
--            public void run(){
--                if(shuttingDown || !draining.compareAndSet(false,true)){
--                    return;
--                }
--                try{
--                    Runnable queuedTask;
--                    while((queuedTask = writeQueue.poll()) != null){
--                        runWriteTask(queuedTask);
--                    }
--                }finally{
--                    draining.set(false);
-+        writeTask = AsyncScheduler.get(plugin).runTimer(() -> {
-+            if(shuttingDown || !draining.compareAndSet(false,true)){
-+                return;
-+            }
-+            try{
-+                Runnable queuedTask;
-+                while((queuedTask = writeQueue.poll()) != null){
-+                    runWriteTask(queuedTask);
++        writeTask = AsyncScheduler.get(plugin).runTimer(new Runnable() {
+             @Override
+             public void run(){
+                 if(shuttingDown || !draining.compareAndSet(false,true)){
+@@ -89,7 +90,7 @@ public class MySQLConnection {
+                     draining.set(false);
                  }
-+            }finally{
-+                draining.set(false);
              }
 -        }.runTaskTimerAsynchronously(plugin,1L,1L);
 +        },1L,1L);
      }
  
      private void runWriteTask(Runnable task){
-@@ -157,7 +155,7 @@ public class MySQLConnection {
+@@ -157,7 +158,7 @@ public class MySQLConnection {
      }
  
      public void getPlayer(String uuid, GenericCallback<PlayerData> callback){
@@ -65,7 +49,7 @@
              @Override
              public void run() {
                  PlayerData player = null;
-@@ -196,17 +194,17 @@ public class MySQLConnection {
+@@ -196,17 +197,17 @@ public class MySQLConnection {
                      }
  
                      PlayerData finalPlayer = player;
@@ -86,7 +70,7 @@
      }
  
      public void createPlayer(PlayerData player, SimpleCallback callback){
-@@ -223,12 +221,12 @@ public class MySQLConnection {
+@@ -223,12 +224,12 @@ public class MySQLConnection {
                      statement.setString(2, playerName);
                      statement.executeUpdate();
  
