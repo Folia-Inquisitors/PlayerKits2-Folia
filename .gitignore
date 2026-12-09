@@ -1,0 +1,21 @@
+# Generated sources (populated by `gitfile sync`, never committed)
+/src/
+/pom.xml
+
+# Pristine baseline (populated by `gitfile sync`, never committed)
+.vanilla/
+
+# Pinned upstream checkout (populated by `gitfile sync`)
+.upstream/
+
+# Combined patch from `gitfile export`
+playerkits2-fork.patch
+
+# Maven
+target/
+dependency-reduced-pom.xml
+
+# IDE
+.idea/
+*.iml
+out/

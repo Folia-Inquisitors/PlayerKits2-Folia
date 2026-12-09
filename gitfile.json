@@ -1,0 +1,9 @@
+{
+  "upstream": "https://github.com/Ajneb97/PlayerKits2.git",
+  "refFile": "upstream.ref",
+  "patches": "patches",
+  "baselineDir": ".vanilla",
+  "upstreamDir": ".upstream",
+  "sources": [["src", "src"], ["pom.xml", "pom.xml"]],
+  "exportFile": "playerkits2-fork.patch"
+}
