@@ -3,7 +3,7 @@
 @@ -1,10 +1,10 @@
  package pk.ajneb97.libs.actionbar;
  
-+import io.github.projectunified.minelib.scheduler.entity.EntityScheduler;
++import io.github.projectunified.minelib.spigot.scheduler.entity.EntityScheduler;
  import net.md_5.bungee.api.ChatMessageType;
  import net.md_5.bungee.api.chat.TextComponent;
  import org.bukkit.Bukkit;

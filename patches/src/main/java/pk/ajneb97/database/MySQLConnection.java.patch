@@ -3,9 +3,9 @@
 @@ -1,9 +1,10 @@
  package pk.ajneb97.database;
  
-+import io.github.projectunified.minelib.scheduler.async.AsyncScheduler;
-+import io.github.projectunified.minelib.scheduler.common.task.Task;
-+import io.github.projectunified.minelib.scheduler.global.GlobalScheduler;
++import io.github.projectunified.minelib.spigot.scheduler.async.AsyncScheduler;
++import io.github.projectunified.minelib.scheduler.Task;
++import io.github.projectunified.minelib.spigot.scheduler.global.GlobalScheduler;
  import org.bukkit.Bukkit;
  import org.bukkit.configuration.file.FileConfiguration;
 -import org.bukkit.scheduler.BukkitRunnable;

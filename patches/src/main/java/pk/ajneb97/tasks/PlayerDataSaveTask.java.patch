@@ -4,7 +4,7 @@
  package pk.ajneb97.tasks;
  
 -import org.bukkit.scheduler.BukkitRunnable;
-+import io.github.projectunified.minelib.scheduler.async.AsyncScheduler;
++import io.github.projectunified.minelib.spigot.scheduler.async.AsyncScheduler;
  import pk.ajneb97.PlayerKits2;
  
 +import java.util.function.BooleanSupplier;

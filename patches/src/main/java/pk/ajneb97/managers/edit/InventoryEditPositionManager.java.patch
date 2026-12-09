@@ -3,7 +3,7 @@
 @@ -1,5 +1,6 @@
  package pk.ajneb97.managers.edit;
  
-+import io.github.projectunified.minelib.scheduler.entity.EntityScheduler;
++import io.github.projectunified.minelib.spigot.scheduler.entity.EntityScheduler;
  import org.bukkit.Bukkit;
  import org.bukkit.Material;
  import org.bukkit.event.inventory.ClickType;
