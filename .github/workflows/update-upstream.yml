@@ -1,0 +1,15 @@
+name: Update upstream ref
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    uses: ProjectUnified/GitFile/.github/workflows/update-upstream.yml@main
+    secrets: inherit
